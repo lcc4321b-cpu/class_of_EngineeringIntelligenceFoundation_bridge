@@ -1,0 +1,61 @@
+camera:
+  source: 0
+  width: 1280
+  height: 720
+  fps: 60
+  flip: false
+
+scale:
+  # Set this after calibration if automatic ArUco scale detection is unavailable.
+  # Example: 0.08 means one pixel equals 0.08 mm.
+  mm_per_px:
+  aruco:
+    enabled: true
+    dictionary: DICT_4X4_50
+    marker_length_mm: 20.0
+    calibration_marker_id:
+
+roi:
+  # assist: select ROIs with the mouse if config/ArUco cannot provide them.
+  # auto: try configured/ArUco ROIs first, then fall back to assist.
+  mode: assist
+  # [x, y, width, height]. Leave empty for mouse selection.
+  dynamic:
+  reference:
+  auto_aruco:
+    enabled: false
+    dynamic_marker_id:
+    reference_marker_ids: []
+    roi_padding_px: 30
+
+tracking:
+  max_corners: 90
+  quality_level: 0.01
+  min_distance: 6
+  block_size: 7
+  win_size: 21
+  max_level: 3
+  min_points: 12
+  max_lk_error: 45.0
+  reinit_on_low_points: true
+
+motion:
+  # y is the bridge vertical displacement in the normal camera setup.
+  component: y
+  invert_sign: false
+  compensation: translation
+
+filter:
+  enabled: true
+  median_window: 5
+  ema_alpha: 0.35
+
+output:
+  directory: outputs
+  csv_name: live_displacement.csv
+  screenshot_prefix: live_view
+
+display:
+  enabled: true
+  chart_points: 240
+  chart_height_px: 140

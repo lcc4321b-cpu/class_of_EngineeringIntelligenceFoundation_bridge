@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+outputs/*.csv
+outputs/*.png
+outputs/*.json
+data/raw/*
+data/laser/*
+!data/raw/.gitkeep
+!data/laser/.gitkeep
